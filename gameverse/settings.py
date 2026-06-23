@@ -56,6 +56,8 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'gameverse.urls'
+WSGI_APPLICATION = 'gameverse.wsgi.application'
+
 
 TEMPLATES = [
     {
