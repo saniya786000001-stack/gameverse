@@ -1,0 +1,119 @@
+<!-- templates/home.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- External Gaming Style Include -->
+<link rel="stylesheet" href="{% static 'css/home_landing.css' %}">
+
+<main class="landing-wrapper">
+    <!-- 1. Hero Section -->
+    <section class="hero-section">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Arcade <span class="text-gradient">Nexus</span></h1>
+            <p class="hero-tagline">Step into a premier digital arena. Challenge your intellect, outmaneuver tactical computational opponents, and etch your legacy onto the global leaderboard.</p>
+            <div class="hero-actions">
+                <a href="{% url 'games' %}" class="btn-glow-primary">Launch Arena</a>
+                <a href="{% url 'leaderboard' %}" class="btn-glow-accent">View Standings</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Featured Games Section -->
+    <section class="featured-games-section">
+        <h2 class="section-title">Featured Games</h2>
+        <p class="section-subtitle">Select your battlefield and start racking up points instantly.</p>
+        
+        <div class="games-grid">
+            <div class="game-card">
+                <div class="game-icon">❌</div>
+                <h3>Tic Tac Toe</h3>
+                <p>The ultimate classic strategy grid battle. Match wits against an offline companion or test your placement tactics against automated processing patterns.</p>
+                <a href="{% url 'tic_tac_toe' %}" class="btn-card-action">Play Now</a>
+            </div>
+            <div class="game-card">
+                <div class="game-icon">✊</div>
+                <h3>Rock Paper Scissors</h3>
+                <p>A lightning-fast tactical showdown arena. Read computational routines, master game theory mechanics, and secure your win streak.</p>
+                <a href="{% url 'rock_paper_scissors' %}" class="btn-card-action">Play Now</a>
+            </div>
+            <div class="game-card">
+                <div class="game-icon">🧠</div>
+                <h3>Memory Game</h3>
+                <p>Accelerated speed card matching pair concentration trials. Synchronize matrix pairs flawlessly before the countdown interval expires.</p>
+                <a href="{% url 'memory_game' %}" class="btn-card-action">Play Now</a>
+            </div>
+            <div class="game-card">
+                <div class="game-icon">🔢</div>
+                <h3>Number Guessing Game</h3>
+                <p>Logical numerical deduction challenge. Analyze strategic high-low tracking telemetry constraints cleanly to maximize target resolution speed.</p>
+                <a href="{% url 'number_guessing' %}" class="btn-card-action">Play Now</a>
+            </div>
+        </div>
+
+        <div class="section-footer-action">
+            <a href="{% url 'games' %}" class="btn-outline-navigation">View All Games</a>
+        </div>
+    </section>
+
+    <!-- 3. Platform Features Section -->
+    <section class="features-section">
+        <h2 class="section-title">Platform Features</h2>
+        <p class="section-subtitle">Engineered for competitive integrity and continuous modern user tracking.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-badge">01</div>
+                <h3>Multiple Games</h3>
+                <p>Instant browser execution access to an expansive, production-ready ecosystem built using pure vanilla client processing architectures.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-badge">02</div>
+                <h3>Global Leaderboard</h3>
+                <p>Transparent player placement indexing calculated via relational queries sorting system-wide aggregate score values.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-badge">03</div>
+                <h3>User Profiles</h3>
+                <p>Dynamic dashboards that securely tabulate verified title thresholds, aggregate matches logged, and maximum historical record values.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-badge">04</div>
+                <h3>Score Tracking</h3>
+                <p>Atomic server-side database pipelines isolate concurrency vectors safely to defend transactional record updates flawlessly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Statistics Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Games Operational</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">12.5K+</div>
+                <div class="stat-label">Active Combatants</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">89.4K+</div>
+                <div class="stat-label">Matches Logged</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Call To Action Section -->
+    <section class="cta-section">
+        <div class="cta-card-wrapper">
+            <h2 class="cta-heading">Ready to become a gaming legend?</h2>
+            <p class="cta-subtext">Establish your active player presence today, conquer challenges, and begin scaling your rank tier immediately.</p>
+            <a href="{% url 'games' %}" class="btn-glow-accent">Start Playing</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

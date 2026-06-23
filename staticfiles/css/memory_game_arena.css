@@ -1,0 +1,223 @@
+/* ==========================================================================
+   PREMIUM FUTURISTIC CYBER MEMORY ARENA STYLESHEET
+   ========================================================================== */
+
+:root {
+    --bg-dark-core: #0b0f19;
+    --bg-glass-card: rgba(19, 26, 42, 0.75);
+    --bg-card-flipped: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
+    --border-neon-blue: rgba(0, 240, 255, 0.25);
+    --neon-blue: #00f0ff;
+    --neon-purple: #a855f7;
+    --text-muted: #94a3b8;
+    --text-bright: #ffffff;
+}
+
+/* Base Wrapper & Arena Focus */
+.memory-game-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 15px 80px 15px;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-bright);
+    min-height: 85vh;
+}
+
+/* Premium Game Header */
+.game-arena-header {
+    position: relative;
+    text-align: center;
+    padding: 25px 15px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.arena-glow-radial {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, rgba(168, 85, 247, 0) 70%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.arena-header-content { position: relative; z-index: 2; }
+
+.arena-title {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.arena-subtitle {
+    color: var(--text-muted);
+    font-size: clamp(0.85rem, 2vw, 1rem);
+}
+
+/* Modern Gaming Dashboard Center */
+.game-stats-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-cyber-box {
+    background: var(--bg-glass-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-neon-blue);
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.status-center-box {
+    grid-column: span 1;
+}
+
+.stat-cyber-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.stat-cyber-value {
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.status-pulse { color: #fff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.4); }
+.timer-glow { color: var(--neon-blue); text-shadow: 0 0 12px rgba(0, 240, 255, 0.4); }
+
+/* Control reboot button */
+.btn-cyber-action {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(0, 240, 255, 0.15) 100%);
+    border: 1px solid var(--neon-blue);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-cyber-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    background: linear-gradient(135deg, var(--neon-purple) 0%, var(--neon-blue) 100%);
+}
+
+.btn-cyber-action .btn-text {
+    color: #fff; font-weight: 700; text-transform: uppercase; font-size: 0.85rem;
+}
+
+/* THE ABSOLUTE CENTERPIECE: PROMINENT GAME CONTAINER GRID */
+.game-grid-container {
+    background: rgba(11, 15, 25, 0.7);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(0,0,0,0.8);
+}
+
+.grid-border-glow {
+    border: 1px solid rgba(0, 240, 255, 0.05);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* Balanced Grid System favoring large cards and bold visibility */
+.memory-nexus-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 12 कार्ड्स के लिए एकदम परफेक्ट 4-कॉलम लेआउट */
+    gap: 20px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Premium Card Interaction Hooks used by JavaScript */
+.card {
+    aspect-ratio: 1 / 1;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem; /* डिफ़ॉल्ट '?' स्टेट का आकार */
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s, border-color 0.2s;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* Card Hover states */
+.card:hover {
+    transform: scale(1.05);
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+/* Active/Flipped Reveal State: Fruits become the complete main focus */
+.card:not([text-content="?"]), .card:not(:empty) {
+    background: var(--bg-card-flipped);
+    border-color: var(--neon-purple);
+    color: #ffffff;
+    font-size: 3.4rem; /* फ्रूट्स को अत्यधिक विशाल और बोल्ड विज़ुअल फ़ोकस दिया */
+    text-shadow: 0 0 15px rgba(255,255,255,0.3);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+/* Keyframe Animations */
+.animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE SYSTEM
+   ========================================================================== */
+@media (max-width: 768px) {
+    .memory-game-wrapper { padding: 15px 8px 60px 8px; }
+    .game-stats-dashboard { grid-template-columns: 1fr; gap: 10px; }
+    .status-center-box { grid-column: span 1; }
+    
+    .game-grid-container { padding: 12px; }
+    .memory-nexus-grid { 
+        grid-template-columns: repeat(3, 1fr); /* मोबाइल व्यू ग्रिड एडजस्टमेंट */
+        gap: 12px; 
+        max-width: 100%;
+    }
+    
+    .card { 
+        border-radius: 10px;
+    }
+    
+    /* मोबाइल पर भी फ्रूट्स का साइज़ बहुत बड़ा और साफ़ दिखाई देगा */
+    .card:not([text-content="?"]), .card:not(:empty) {
+        font-size: 2.5rem;
+    }
+}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- External Gaming Leaderboard Style Include -->
+<link rel="stylesheet" href="{% static 'css/leaderboard_matrix.css' %}">
+
+<main class="leaderboard-wrapper">
+    <!-- Header Hero Section -->
+    <header class="leaderboard-header">
+        <div class="header-glow-radial"></div>
+        <div class="header-content animate-fade-in">
+            <h1 class="leaderboard-title">🏆 Global <span class="text-gradient">Leaderboard</span></h1>
+            <p class="leaderboard-subtitle">Compete with the best players, stack up match wins, and climb the rankings.</p>
+        </div>
+    </header>
+
+    {% if profiles %}
+        <div class="leaderboard-container">
+            
+            <!-- DESKTOP VIEW: Traditional Responsive Grid (Visible on Desktop/Tablets) -->
+            <div class="leaderboard-desktop-view">
+                <div class="leaderboard-responsive-table">
+                    <table class="leaderboard-nexus-table">
+                        <thead>
+                            <tr>
+                                <th class="col-rank">Rank</th>
+                                <th class="col-player">Player</th>
+                                <th class="col-score">Total Score</th>
+                                <th class="col-played">Games Played</th>
+                                <th class="col-tier">Rank Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for player in profiles %}
+                            <tr class="player-leaderboard-row {% if forloop.counter == 1 %}rank-gold{% elif forloop.counter == 2 %}rank-silver{% elif forloop.counter == 3 %}rank-bronze{% endif %}">
+                                <td class="col-rank rank-cell-box">
+                                    {% if forloop.counter == 1 %}
+                                        <span class="podium-medal">🥇</span>
+                                    {% elif forloop.counter == 2 %}
+                                        <span class="podium-medal">🥈</span>
+                                    {% elif forloop.counter == 3 %}
+                                        <span class="podium-medal">🥉</span>
+                                    {% else %}
+                                        <span class="standard-rank-number">#{{ forloop.counter }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="col-player">
+                                    <div class="player-info-cell">
+                                        <!-- FIX: डिक्शनरी के अनुसार player.profile.user.username का इस्तेमाल किया -->
+                                        <span class="player-username-text" title="{{ player.profile.user.username }}">{{ player.profile.user.username|default:"Guest Player" }}</span>
+                                    </div>
+                                </td>
+                                <td class="col-score">
+                                    <div class="score-metric-highlight">
+                                        <!-- FIX: player.profile.total_score का इस्तेमाल किया -->
+                                        {{ player.profile.total_score|default:"0" }}<span class="pts-label">PTS</span>
+                                    </div>
+                                </td>
+                                <td class="col-played">
+                                    <!-- FIX: player.profile.games_played का इस्तेमाल किया -->
+                                    <span class="games-count-text">{{ player.profile.games_played|default:"0" }}</span>
+                                </td>
+                                <td class="col-tier">
+                                    <!-- आपके मांगे गए आसान और बेहतरीन गेमिंग रैंक्स -->
+                                    {% if forloop.counter == 1 %}
+                                        <span class="badge badge-legend">Legend Gamer</span>
+                                    {% elif forloop.counter == 2 %}
+                                        <span class="badge badge-master">Master Pro</span>
+                                    {% elif forloop.counter == 3 %}
+                                        <span class="badge badge-elite">Elite Striker</span>
+                                    {% elif player.profile.total_score > 50 %}
+                                        <span class="badge badge-challenger">Challenger</span>
+                                    {% else %}
+                                        <span class="badge badge-rookie">Rookie</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- MOBILE VIEW: Premium Responsive Stack Layout (Visible on Small Screens Below 768px) -->
+            <div class="leaderboard-mobile-view">
+                {% for player in profiles %}
+                <div class="mobile-player-card {% if forloop.counter == 1 %}card-gold{% elif forloop.counter == 2 %}card-silver{% elif forloop.counter == 3 %}card-bronze{% endif %}">
+                    <div class="mobile-card-header">
+                        <div class="mobile-rank-badge">
+                            {% if forloop.counter == 1 %}🥇{% elif forloop.counter == 2 %}🥈{% elif forloop.counter == 3 %}🥉{% else %}#{{ forloop.counter }}{% endif %}
+                        </div>
+                        <!-- FIX: मोबाइल व्यू के लिए भी वेरिएबल्स को ठीक किया -->
+                        <div class="mobile-player-name">{{ player.profile.user.username|default:"Guest Player" }}</div>
+                        <div class="mobile-player-tier">
+                            {% if forloop.counter == 1 %}Legend{% elif forloop.counter == 2 %}Master{% elif forloop.counter == 3 %}Elite{% else %}Rookie{% endif %}
+                        </div>
+                    </div>
+                    <div class="mobile-card-stats">
+                        <div class="stat-group">
+                            <span class="stat-label">Score</span>
+                            <span class="stat-val highlight-purple">{{ player.profile.total_score|default:"0" }} PTS</span>
+                        </div>
+                        <div class="stat-group">
+                            <span class="stat-label">Matches</span>
+                            <span class="stat-val">{{ player.profile.games_played|default:"0" }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    {% else %}
+        <div class="empty-leaderboard-state">
+            <div class="empty-icon">⚔️</div>
+            <h3>No Active Contenders Found</h3>
+            <p>Be the first to step into the arena and claim your throne at the top!</p>
+            <a href="{% url 'games' %}" class="btn-cta-arena">Play Games Now</a>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

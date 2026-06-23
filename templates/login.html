@@ -1,0 +1,56 @@
+<!-- templates/login.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- External Gaming Login Style Include -->
+<link rel="stylesheet" href="{% static 'css/auth_screens.css' %}">
+
+<main class="auth-viewport-wrapper">
+    <div class="auth-radial-glow"></div>
+    
+    <div class="auth-card-nexus">
+        <!-- Heading with Premium Gradient Text Effect Matching Home Page -->
+        <h2 class="auth-title">Login to <span class="text-gradient">Nexus</span></h2>
+        <p class="auth-subtitle">Enter your active combat credentials to access the arenas.</p>
+
+        <!-- Standard Operational Django Form Mechanics -->
+        <form method="POST" action="">
+            {% csrf_token %}
+            
+            <!-- Structural Container for Dynamically Injected Django Form Fields -->
+            <div class="django-form-fields-container">
+                {% if form.non_field_errors %}
+                    <div class="auth-error-alert">
+                        {% for error in form.non_field_errors %}
+                            <p class="error-msg">⚠️ {{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="auth-field-row">
+                        <label class="auth-input-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        <!-- Injected field widget inherits custom class styles via CSS attributes targeting standard forms -->
+                        {{ field }}
+                        
+                        {% if field.errors %}
+                            {% for error in field.errors %}
+                                <span class="field-error-text">⚠️ {{ error }}</span>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Login Action Button Matching Blue-Purple Interface Themes -->
+            <button type="submit" class="btn-auth-submit">Launch Session</button>
+        </form>
+
+        <div class="auth-footer-links">
+            <span class="auth-footer-text">New combatant? </span>
+            <a href="{% url 'register' %}" class="auth-redirect-link">Create Account</a>
+        </div>
+    </div>
+</main>
+{% endblock %}

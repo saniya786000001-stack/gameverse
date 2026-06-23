@@ -1,0 +1,409 @@
+/* static/css/home_landing.css */
+
+/* Core Modern Gaming Theme System Config */
+:root {
+    --bg-dark: #090d16;
+    --bg-card: #131a26;
+    --bg-card-hover: #1b2537;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    /* Neon Glow Vectors */
+    --primary-glow: #3b82f6;
+    --accent-glow: #a855f7;
+    --primary-glow-rgba: rgba(59, 130, 246, 0.4);
+    --accent-glow-rgba: rgba(168, 85, 247, 0.4);
+    
+    /* Spacing Constants */
+    --section-padding: 100px 20px;
+}
+
+/* Base resets restricted to landing layout boundaries */
+.landing-wrapper {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* 1. Hero Section & Geometric Decorative Elements */
+.hero-section {
+    position: relative;
+    padding: 140px 20px 120px 20px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.12) 0%, transparent 60%),
+                radial-gradient(circle at 20% 70%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
+}
+
+.hero-bg-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hero-bg-shapes .shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+}
+
+.hero-bg-shapes .shape-1 {
+    top: 10%;
+    left: 15%;
+    width: 300px;
+    height: 300px;
+    background: var(--primary-glow);
+}
+
+.hero-bg-shapes .shape-2 {
+    bottom: 20%;
+    right: 15%;
+    width: 350px;
+    height: 350px;
+    background: var(--accent-glow);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin: 0 0 20px 0;
+    line-height: 1.1;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.hero-tagline {
+    font-size: 1.35rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0 auto 40px auto;
+    max-width: 700px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Typography Headings Controls */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px 0;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin: 0 auto 50px auto;
+    max-width: 650px;
+}
+
+/* Universal Button Implementations */
+.btn-glow-primary,
+.btn-glow-accent,
+.btn-outline-navigation,
+.btn-card-action {
+    display: inline-block;
+    padding: 14px 34px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none !important;
+    border-radius: 8px;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-glow-primary {
+    background-color: #3b82f6;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px var(--primary-glow-rgba);
+}
+
+.btn-glow-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(59, 130, 246, 0.7);
+}
+
+.btn-glow-accent {
+    background-color: #a855f7;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px var(--accent-glow-rgba);
+}
+
+.btn-glow-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(168, 85, 247, 0.7);
+}
+
+.btn-outline-navigation {
+    background-color: transparent;
+    color: var(--text-main) !important;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-outline-navigation:hover {
+    border-color: var(--accent-glow);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-card-action {
+    padding: 10px 24px;
+    font-size: 0.85rem;
+    background-color: transparent;
+    color: #3b82f6 !important;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.game-card:hover .btn-card-action {
+    background-color: #3b82f6;
+    color: #ffffff !important;
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px var(--primary-glow-rgba);
+}
+
+/* 2. Scalable Featured Games Section Layout */
+.featured-games-section {
+    padding: var(--section-padding);
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.game-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    padding: 35px 25px 25px 25px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    background-color: var(--bg-card-hover);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.1);
+}
+
+.game-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    line-height: 1;
+}
+
+.game-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.3px;
+}
+
+.game-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 30px 0;
+    flex-grow: 1;
+}
+
+.section-footer-action {
+    text-align: center;
+}
+
+/* 3. Platform Features Section Layout */
+.features-section {
+    padding: var(--section-padding);
+    max-width: 1240px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: linear-gradient(145deg, #111823 0%, #151e2c 100%);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    padding: 35px 30px;
+    text-align: left;
+    position: relative;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    border-color: rgba(168, 85, 247, 0.3);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 15px rgba(168, 85, 247, 0.05);
+}
+
+.feature-badge {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--accent-glow);
+    font-weight: 700;
+    background-color: rgba(168, 85, 247, 0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+}
+
+.feature-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 4. Statistics Section Premium Layout */
+.stats-section {
+    background-color: #05080e;
+    padding: 60px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.stats-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 40px;
+}
+
+.stat-item {
+    text-align: center;
+    min-width: 240px;
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--text-main);
+    background: linear-gradient(180deg, #ffffff 30%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* 5. Call To Action Section Premium Wrapper */
+.cta-section {
+    padding: var(--section-padding);
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.cta-card-wrapper {
+    background: radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                linear-gradient(135deg, #0e1420 0%, #161f30 100%);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 24px;
+    padding: 80px 40px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cta-heading {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin: 0 0 15px 0;
+    letter-spacing: -0.5px;
+}
+
+.cta-subtext {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto 35px auto;
+    line-height: 1.6;
+}
+
+/* Layout Responsiveness Adaptations */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.8rem;
+    }
+    .hero-tagline {
+        font-size: 1.1rem;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+    .cta-heading {
+        font-size: 2rem;
+    }
+    .cta-card-wrapper {
+        padding: 50px 20px;
+    }
+    .stats-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+    }
+}

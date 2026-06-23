@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- External Gaming Console Hub Style Include -->
+<link rel="stylesheet" href="{% static 'css/games_catalog.css' %}">
+
+<main class="console-viewport-wrapper">
+    <div class="console-scanlines"></div>
+    <div class="console-ambient-glow"></div>
+
+    <!-- Steam/Epic Style Split Dashboard Structure -->
+    <div class="console-dashboard-layout">
+
+        <!-- SIDEBAR: Interactive Quick Launcher Index -->
+        <aside class="console-sidebar-index">
+            <div class="sidebar-header-box">
+                <span class="active-pulse"></span>
+                <span class="sidebar-heading">NEXUS LIBRARY</span>
+            </div>
+            <ul class="sidebar-quick-links">
+                <li class="sidebar-item active-target" onclick="switchActiveBanner('ttt')">
+                    <span class="sidebar-icon">❌</span>
+                    <span class="sidebar-game-title">Tic Tac Toe</span>
+                </li>
+                <li class="sidebar-item" onclick="switchActiveBanner('rps')">
+                    <span class="sidebar-icon">✊</span>
+                    <span class="sidebar-game-title">Rock Paper Scissors</span>
+                </li>
+                <li class="sidebar-item" onclick="switchActiveBanner('mem')">
+                    <span class="sidebar-icon">🧠</span>
+                    <span class="sidebar-game-title">Memory Game</span>
+                </li>
+                <li class="sidebar-item" onclick="switchActiveBanner('num')">
+                    <span class="sidebar-icon">🔢</span>
+                    <span class="sidebar-game-title">Number Guessing</span>
+                </li>
+                <li class="sidebar-item" onclick="switchActiveBanner('rea')">
+                    <span class="sidebar-icon">⚡</span>
+                    <span class="sidebar-game-title">Reaction Test</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN HUB: Immersive Game Banner Station -->
+        <div class="console-main-arena">
+
+            <!-- STAGE 1: Tic Tac Toe Banner Deck -->
+            <section id="banner-ttt" class="arena-game-deck deck-active">
+                <div class="arena-hero-banner"
+                    style="background-image: linear-gradient(to right, #090d16 35%, rgba(9, 13, 22, 0.4) 70%, transparent 100%), radial-gradient(circle at right, rgba(59, 130, 246, 0.25) 0%, transparent 60%);">
+                    <div class="banner-content-pack">
+                        <span class="game-hub-badge badge-blue">GRID COMBAT</span>
+                        <h2 class="hub-game-name">Tic Tac Toe</h2>
+                        <p class="hub-game-summary">The ultimate classic strategy matrix. Outmaneuver local match
+                            combatants or optimize vector calculations against computational processing layers.</p>
+                        <div class="hub-action-row">
+                            <a href="{% url 'tic_tac_toe' %}" class="btn-console-launch">Launch Arena</a>
+                            <span class="console-stat-pill">👥 2 Players / AI</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 2: Rock Paper Scissors Banner Deck -->
+            <section id="banner-rps" class="arena-game-deck">
+                <div class="arena-hero-banner"
+                    style="background-image: linear-gradient(to right, #090d16 35%, rgba(9, 13, 22, 0.4) 70%, transparent 100%), radial-gradient(circle at right, rgba(168, 85, 247, 0.25) 0%, transparent 60%);">
+                    <div class="banner-content-pack">
+                        <span class="game-hub-badge badge-purple">TACTICAL SPEED</span>
+                        <h2 class="hub-game-name">Rock Paper Scissors</h2>
+                        <p class="hub-game-summary">High-velocity continuous throwing arena. Decode server algorithms,
+                            balance risk variables, and cement consecutive round sequences.</p>
+                        <div class="hub-action-row">
+                            <a href="{% url 'rock_paper_scissors' %}" class="btn-console-launch btn-purple">Launch
+                                Arena</a>
+                            <span class="console-stat-pill">⚡ Reflex Trial</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 3: Memory Game Banner Deck -->
+            <section id="banner-mem" class="arena-game-deck">
+                <div class="arena-hero-banner"
+                    style="background-image: linear-gradient(to right, #090d16 35%, rgba(9, 13, 22, 0.4) 70%, transparent 100%), radial-gradient(circle at right, rgba(16, 185, 129, 0.2) 0%, transparent 60%);">
+                    <div class="banner-content-pack">
+                        <span class="game-hub-badge badge-green">COGNITIVE LOCK</span>
+                        <h2 class="hub-game-name">Memory Game</h2>
+                        <p class="hub-game-summary">Time-critical matrix pair decryption arrays. Reconstruct pattern
+                            synchronization keys cleanly before absolute countdown exhaustion strikes 0s.</p>
+                        <div class="hub-action-row">
+                            <a href="{% url 'memory_game' %}" class="btn-console-launch btn-green">Launch Arena</a>
+                            <span class="console-stat-pill">⏱️ 60s Speedrun</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 4: Number Guessing Game Banner Deck -->
+            <section id="banner-num" class="arena-game-deck">
+                <div class="arena-hero-banner"
+                    style="background-image: linear-gradient(to right, #090d16 35%, rgba(9, 13, 22, 0.4) 70%, transparent 100%), radial-gradient(circle at right, rgba(234, 179, 8, 0.2) 0%, transparent 60%);">
+                    <div class="banner-content-pack">
+                        <span class="game-hub-badge badge-yellow">LOGIC OVERRIDE</span>
+                        <h2 class="hub-game-name">Number Guessing</h2>
+                        <p class="hub-game-summary">Mathematical interval tracking telemetry hazard. Refine numeric
+                            tracking scopes systematically based on higher/lower telemetry responses.</p>
+                        <div class="hub-action-row">
+                            <a href="{% url 'number_guessing' %}" class="btn-console-launch btn-yellow">Launch
+                                Arena</a>
+                            <span class="console-stat-pill">🔢 Telemetry Parse</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 5: Reaction Speed Test Banner Deck -->
+            <section id="banner-rea" class="arena-game-deck">
+                <div class="arena-hero-banner"
+                    style="background-image: linear-gradient(to right, #090d16 35%, rgba(9, 13, 22, 0.4) 70%, transparent 100%), radial-gradient(circle at right, rgba(239, 68, 68, 0.25) 0%, transparent 60%);">
+                    <div class="banner-content-pack">
+                        <span class="game-hub-badge badge-red"
+                            style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3);">NEURAL
+                            LATENCY</span>
+                        <h2 class="hub-game-name">Reaction Test</h2>
+                        <p class="hub-game-summary">Millisecond-level neuro-reflex calibration matrix. Intercept
+                            transient server pings, analyze physical response sync, and lock in alpha tier velocity
+                            rankings.</p>
+                        <div class="hub-action-row">
+                            <a href="{% url 'reaction_test' %}" class="btn-console-launch"
+                                style="background: linear-gradient(135deg, #ef4444 0%, #ff007f 100%); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35);">Launch
+                                Arena</a>
+                            <span class="console-stat-pill">⚡ Millisecond Test</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- ARCADE SYSTEM FOOTER TILE BAR (Quick Select Slots) -->
+            <div class="console-grid-tray">
+                <h3 class="tray-heading">DISCOVER ENGINES</h3>
+                <div class="tray-tiles-container">
+                    <div class="tray-tile" onclick="switchActiveBanner('ttt')">
+                        <div class="tile-icon-box">❌</div>
+                        <div class="tile-meta">
+                            <h4>Tic Tac Toe</h4>
+                            <p>Matrix Dual</p>
+                        </div>
+                    </div>
+                    <div class="tray-tile" onclick="switchActiveBanner('rps')">
+                        <div class="tile-icon-box">✊</div>
+                        <div class="tile-meta">
+                            <h4>Rock Paper Scissors</h4>
+                            <p>Throw Loop</p>
+                        </div>
+                    </div>
+                    <div class="tray-tile" onclick="switchActiveBanner('mem')">
+                        <div class="tile-icon-box">🧠</div>
+                        <div class="tile-meta">
+                            <h4>Memory Game</h4>
+                            <p>Time Lock</p>
+                        </div>
+                    </div>
+                    <div class="tray-tile" onclick="switchActiveBanner('num')">
+                        <div class="tile-icon-box">🔢</div>
+                        <div class="tile-meta">
+                            <h4>Number Guessing</h4>
+                            <p>Binary Track</p>
+                        </div>
+                    </div>
+                    <div class="tray-tile" onclick="switchActiveBanner('rea')">
+                        <div class="tile-icon-box">⚡</div>
+                        <div class="tile-meta">
+                            <h4>Reaction Test</h4>
+                            <p>Reflex Calibration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<script>
+    function switchActiveBanner(gameKey) {
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.classList.remove('active-target');
+        });
+        document.querySelectorAll('.arena-game-deck').forEach(deck => {
+            deck.classList.remove('deck-active');
+        });
+
+        const activeItem = event.currentTarget;
+        if (activeItem) {
+            activeItem.classList.add('active-target');
+        }
+
+        const targetDeck = document.getElementById(`banner-${gameKey}`);
+        if (targetDeck) {
+            targetDeck.classList.add('deck-active');
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Django CSRF Security Token for Real-time Backend Score Updates -->
+{% csrf_token %}
+
+<!-- Premium Mobile-First Arena Stylesheet Include -->
+<link rel="stylesheet" href="{% static 'css/rps_battle_arena.css' %}">
+
+<main class="neural-arena-wrapper">
+    <!-- 1. Immersive Arena Hero Header -->
+    <header class="arena-fluid-header">
+        <div class="header-core-glow"></div>
+        <div class="header-text-block animate-fade-in">
+            <h1 class="arena-main-title">⚔️ Cyber <span class="neon-gradient-text">Combat Core</span></h1>
+            <p class="arena-main-subtitle">Deploy your weapon signature. Overload the neural network AI matrix.</p>
+        </div>
+    </header>
+
+    <!-- 2. Mobile-First Dashboard Layer (Real-time Live Engine Statistics) -->
+    <section class="arena-match-dashboard animate-fade-in">
+        <!-- Live Battle Verdict Output Center -->
+        <div class="verdict-display-shield">
+            <span class="verdict-label-meta">Combat Telemetry</span>
+            <!-- JavaScript targets id="result" to inject winner message -->
+            <div id="result" class="verdict-status-value">Ready for Sequence</div>
+        </div>
+    </section>
+
+    <!-- 3. Stacking Holographic Match Grid Center (Center of Attention) -->
+    <section class="holographic-battle-matrix animate-fade-in">
+        <div class="matrix-border-glow">
+            <div class="stacked-match-grid">
+                
+                <!-- Agent Feed Panel (Top Node on Mobile) -->
+                <div class="neural-node-card agent-node">
+                    <div class="node-badge-header">
+                        <span class="node-indicator cyan-pulse"></span>
+                        <span class="node-label">Agent Terminal</span>
+                    </div>
+                    <!-- JavaScript targets id="player-choice" to inject text and emoji -->
+                    <div id="player-choice" class="node-output-viewport">🎮</div>
+                </div>
+
+                <!-- Central Energy Beam Break Node -->
+                <div class="matrix-vs-nexus">
+                    <div class="nexus-glow-pulse">VS</div>
+                </div>
+
+                <!-- AI Mainframe Feed Panel (Bottom Node on Mobile) -->
+                <div class="neural-node-card mainframe-node">
+                    <div class="node-badge-header">
+                        <span class="node-indicator purple-pulse"></span>
+                        <span class="node-label">AI Mainframe</span>
+                    </div>
+                    <!-- JavaScript targets id="computer-choice" to inject text and emoji -->
+                    <div id="computer-choice" class="node-output-viewport">🤖</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Tactical Weapon Grid Selection Interface Array -->
+    <section class="weapon-activation-deck animate-fade-in">
+        <div class="deck-header-bar">
+            <h2 class="deck-section-title">Select Weapon Profile</h2>
+        </div>
+        
+        <div class="weapon-grid-deck">
+            <!-- Weapon Node 1: Rock -->
+            <button class="choice kinetic-weapon-card" data-choice="Rock">
+                <span class="weapon-icon-frame">✊</span>
+                <div class="weapon-meta-block">
+                    <span class="weapon-title-name">Rock</span>
+                    <span class="weapon-spec-desc">Kinetic Wave</span>
+                </div>
+            </button>
+
+            <!-- Weapon Node 2: Paper -->
+            <button class="choice kinetic-weapon-card" data-choice="Paper">
+                <span class="weapon-icon-frame">📄</span>
+                <div class="weapon-meta-block">
+                    <span class="weapon-title-name">Paper</span>
+                    <span class="weapon-spec-desc">Data Override</span>
+                </div>
+            </button>
+
+            <!-- Weapon Node 3: Scissors -->
+            <button class="choice kinetic-weapon-card" data-choice="Scissors">
+                <span class="weapon-icon-frame">✂️</span>
+                <div class="weapon-meta-block">
+                    <span class="weapon-title-name">Scissors</span>
+                    <span class="weapon-spec-desc">Laser Disruption</span>
+                </div>
+            </button>
+        </div>
+    </section>
+</main>
+
+<!-- Load JavaScript Engagement Logic -->
+<script src="{% static 'js/rock_paper_scissors.js' %}"></script>
+{% endblock %}

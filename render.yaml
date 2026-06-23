@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: gameverse
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn gameverse.wsgi:application"
+
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "False"
+
+      - key: DJANGO_SECRET_KEY
+        generateValue: true

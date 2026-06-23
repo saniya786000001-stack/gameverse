@@ -1,0 +1,376 @@
+/* ==========================================================================
+   MOBILE-FIRST NEURAL COMBAT ARENA STYLESHEET
+   ========================================================================== */
+
+:root {
+    --bg-dark-core: #070a13;
+    --bg-glass-card: rgba(19, 26, 42, 0.7);
+    --border-cyan-glow: rgba(0, 240, 255, 0.2);
+    --border-purple-glow: rgba(168, 85, 247, 0.2);
+    --neon-cyan: #00f0ff;
+    --neon-purple: #a855f7;
+    --neon-pink: #ff007f;
+    --neon-emerald: #10b981;
+    --text-muted: #94a3b8;
+    --text-bright: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   1. BASE MOBILE LAYOUT SETUP (Designed for Mobile Screen Width First)
+   -------------------------------------------------------------------------- */
+.neural-arena-wrapper {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 15px 10px 60px 10px;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-bright);
+    min-height: 85vh;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* Header Banner Components */
+.arena-fluid-header {
+    position: relative;
+    text-align: center;
+    padding: 25px 12px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+}
+
+.header-core-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(168, 85, 247, 0) 70%);
+    pointer-events: none;
+}
+
+.arena-main-title {
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.neon-gradient-text {
+    background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.arena-main-subtitle {
+    color: var(--text-muted);
+    font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+    line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   2. MOBILE METRICS & VERDICT AREA
+   -------------------------------------------------------------------------- */
+.arena-match-dashboard {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.verdict-display-shield {
+    background: var(--bg-glass-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.verdict-label-meta {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.verdict-status-value {
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+/* Core System Telemetry Colors */
+.outcome-win { color: var(--neon-emerald) !important; text-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+.outcome-lose { color: var(--neon-pink) !important; text-shadow: 0 0 10px rgba(255, 0, 127, 0.4); }
+.outcome-draw { color: var(--neon-purple) !important; text-shadow: 0 0 10px rgba(168, 85, 247, 0.4); }
+
+/* --------------------------------------------------------------------------
+   3. MOBILE STACKED ARENA CONTROLS GRID (Prevents Width Shifting)
+   -------------------------------------------------------------------------- */
+.holographic-battle-matrix {
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.matrix-border-glow {
+    background: rgba(11, 15, 25, 0.6);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* Single column stack for mobile - cards always align beautifully */
+.stacked-match-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.neural-node-card {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+}
+
+.agent-node { border-left: 3px solid var(--neon-cyan); }
+.mainframe-node { border-left: 3px solid var(--neon-purple); }
+
+.node-badge-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.node-indicator { width: 6px; height: 6px; border-radius: 50%; }
+.cyan-pulse { background: var(--neon-cyan); box-shadow: 0 0 6px var(--neon-cyan); }
+.purple-pulse { background: var(--neon-purple); box-shadow: 0 0 6px var(--neon-purple); }
+
+.node-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+/* Output values are cleaned up, compact, and fit neatly inside viewports */
+.node-output-viewport {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+/* Minimalist separator node block */
+.matrix-vs-nexus {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+}
+
+.nexus-glow-pulse {
+    font-size: 0.9rem;
+    font-weight: 900;
+    color: var(--text-muted);
+    font-style: italic;
+    background: rgba(15, 23, 42, 0.9);
+    padding: 2px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* --------------------------------------------------------------------------
+   4. MOBILE LIST VIEW ACTION BUTTONS DECK
+   -------------------------------------------------------------------------- */
+.weapon-activation-deck {
+    width: 100%;
+}
+
+.deck-header-bar {
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.deck-section-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+}
+
+/* Highly thumb-friendly rows on mobile devices */
+.weapon-grid-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.kinetic-weapon-card {
+    background: rgba(22, 30, 49, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 12px 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.kinetic-weapon-card:hover:not(:disabled) {
+    border-color: var(--neon-cyan);
+    background: rgba(22, 30, 49, 0.85);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+    transform: translateX(2px);
+}
+
+.kinetic-weapon-card:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.weapon-icon-frame {
+    font-size: 1.8rem;
+    display: inline-block;
+}
+
+.weapon-meta-block {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.weapon-title-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.weapon-spec-desc {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Animations Core System Loops */
+.thinking-pulse { animation: enginePulse 0.4s ease-in-out infinite alternate; }
+@keyframes enginePulse {
+    from { opacity: 0.4; transform: scale(0.95); color: var(--neon-purple); }
+    to { opacity: 1; transform: scale(1.03); color: var(--neon-cyan); }
+}
+
+.animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+
+/* --------------------------------------------------------------------------
+   5. PREMIUM SCALING FOR TABLETS & DESKTOPS (Breakpoint: 768px onwards)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+    .neural-arena-wrapper {
+        max-width: 900px;
+        padding: 40px 20px 80px 20px;
+    }
+
+    .arena-fluid-header {
+        padding: 40px 20px;
+        margin-bottom: 30px;
+    }
+
+    .verdict-display-shield {
+        padding: 16px;
+    }
+
+    .verdict-status-value {
+        font-size: 1.3rem;
+    }
+
+    /* Scales up into a clean, symmetric 3-column matrix dashboard on big screens */
+    .stacked-match-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 100px 1fr !important;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .neural-node-card {
+        padding: 30px 20px;
+        min-height: 140px;
+        justify-content: center;
+    }
+
+    .matrix-vs-nexus {
+        height: auto;
+    }
+
+    .nexus-glow-pulse {
+        font-size: 1.2rem;
+        padding: 6px 16px;
+    }
+
+    .node-output-viewport {
+        font-size: 1.15rem !important;
+        margin-top: 5px;
+    }
+
+    /* Converts beautifully into a 3-column weapon choice deck on desktop */
+    .weapon-grid-deck {
+        grid-template-columns: repeat(3, 1fr) !important;
+        flex-direction: row !important;
+        gap: 20px;
+    }
+
+    .kinetic-weapon-card {
+        flex-direction: column !important;
+        padding: 30px 15px;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .kinetic-weapon-card:hover:not(:disabled) {
+        transform: translateY(-4px) !important;
+    }
+
+    .weapon-icon-frame {
+        font-size: 2.6rem;
+    }
+
+    .weapon-meta-block {
+        text-align: center;
+    }
+}

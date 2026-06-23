@@ -1,0 +1,327 @@
+/* static/css/profile_dashboard.css */
+
+/* Core Dashboard Color Architecture Mapping */
+:root {
+    --bg-dark: #090d16;
+    --bg-card: #131a26;
+    --bg-card-hover: #1b2537;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    /* Neon Gaming Colors */
+    --primary-glow: #3b82f6;
+    --accent-glow: #a855f7;
+    --border-subtle: rgba(255, 255, 255, 0.04);
+}
+
+/* Base Wrapper Containment Bounds */
+.profile-wrapper {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: calc(100vh - 85px);
+    padding: 40px 20px 80px 20px;
+    box-sizing: border-box;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* 1. Profile Header Hero Component */
+.profile-header-hero {
+    position: relative;
+    background: linear-gradient(135deg, #0e1422 0%, #162032 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 50px 40px;
+    overflow: hidden;
+    margin-bottom: 50px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.header-bg-glow {
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    filter: blur(40px);
+}
+
+.header-content-box {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.avatar-placeholder {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+}
+
+.avatar-placeholder span {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    user-select: none;
+}
+
+.user-meta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-username {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.profile-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.badge-rank-title,
+.badge-score-summary {
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-rank-title {
+    background-color: rgba(168, 85, 247, 0.15);
+    color: #d8b4fe;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.badge-score-summary {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* Typography Title Controls */
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 30px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 2. Core Statistics Matrix Grid Modulations */
+.profile-stats-container {
+    margin-bottom: 60px;
+}
+
+.stats-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.stat-dashboard-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 30px 25px;
+    position: relative;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease;
+}
+
+.stat-dashboard-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.3);
+    background-color: var(--bg-card-hover);
+}
+
+.highlighted-rank-card {
+    background: linear-gradient(145deg, #131a26 0%, #1e1b33 100%);
+}
+
+.highlighted-rank-card:hover {
+    border-color: rgba(168, 85, 247, 0.4);
+}
+
+.card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    line-height: 1;
+}
+
+.card-metric-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.card-metric-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.tier-text {
+    background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 3. Modern Recent Match Card Grid Layout */
+.recent-games-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.recent-match-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.recent-match-card:hover {
+    transform: translateX(4px);
+    border-color: rgba(168, 85, 247, 0.25);
+    background-color: var(--bg-card-hover);
+}
+
+.match-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.match-marker {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-glow);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-glow);
+    flex-shrink: 0;
+}
+
+.recent-match-card:nth-child(even) .match-marker {
+    background-color: var(--accent-glow);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.match-game-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.2px;
+}
+
+.score-pill {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Fallback Configuration Elements for Empty Logs */
+.empty-history-fallback {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.fallback-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.fallback-text {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 500px;
+    margin: 0 auto 30px auto;
+    line-height: 1.6;
+}
+
+.btn-dashboard-action {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #3b82f6;
+    color: #ffffff !important;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none !important;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-dashboard-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.5);
+}
+
+/* Responsive Adaptive View Boundaries Rules */
+@media (max-width: 768px) {
+    .profile-header-hero {
+        padding: 35px 25px;
+    }
+    
+    .header-content-box {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .profile-username {
+        font-size: 2rem;
+    }
+    
+    .profile-badge-row {
+        justify-content: center;
+    }
+
+    .recent-match-card {
+        padding: 15px 20px;
+    }
+
+    .match-game-name {
+        font-size: 1rem;
+    }
+
+    .score-pill {
+        padding: 4px 12px;
+        font-size: 0.85rem;
+    }
+}

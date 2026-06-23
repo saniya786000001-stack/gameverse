@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Django CSRF Token Integration for Safe Score Saving -->
+{% csrf_token %}
+
+<!-- External Memory Game Premium Style Include -->
+<link rel="stylesheet" href="{% static 'css/memory_game_arena.css' %}">
+
+<main class="memory-game-wrapper">
+    <!-- 1. Premium Game Header -->
+    <header class="game-arena-header">
+        <div class="arena-glow-radial"></div>
+        <div class="arena-header-content animate-fade-in">
+            <h1 class="arena-title">🧠 Cyber <span class="text-gradient">Memory Arena</span></h1>
+            <p class="arena-subtitle">Scan the grid, match the neural nodes, and set the ultimate high score.</p>
+        </div>
+    </header>
+
+    <!-- 2. Modern Gaming Dashboard & Interactive Status Center -->
+    <section class="game-stats-dashboard animate-fade-in">
+        <div class="stat-cyber-box status-center-box">
+            <span class="stat-cyber-label">📡 System Response</span>
+            <!-- JavaScript targets id="status" to display messages -->
+            <span id="status" class="stat-cyber-value status-pulse">Match all pairs!</span>
+        </div>
+        <div class="stat-cyber-box">
+            <span class="stat-cyber-label">⏳ Time Remaining</span>
+            <!-- JavaScript targets id="timer-display" -->
+            <span id="timer-display" class="stat-cyber-value timer-glow">Time Left: 60s</span>
+        </div>
+        <div class="stat-cyber-box control-box">
+            <!-- JavaScript targets id="restart-btn" -->
+            <button id="restart-btn" class="btn-cyber-action">
+                <span class="btn-text">🔄 Reboot Matrix</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- 3. Prominent & Centered Core Game Board Grid Container -->
+    <section class="game-grid-container animate-fade-in">
+        <div class="grid-border-glow">
+            <!-- JavaScript targets id="memory-board" to inject cards -->
+            <div id="memory-board" class="memory-nexus-grid">
+                <!-- Dynamically generated game cards injected here -->
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Load Updated Fully Functioning JavaScript Logic -->
+<script src="{% static 'js/memory_game.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Django CSRF Token for Safe Backend Score Saving -->
+{% csrf_token %}
+
+<!-- Premium Futuristic Number Guessing Style Include -->
+<link rel="stylesheet" href="{% static 'css/number_guessing_arena.css' %}">
+
+<main class="guessing-game-wrapper">
+    <!-- Premium Gaming Header -->
+    <header class="game-arena-header">
+        <div class="arena-glow-radial"></div>
+        <div class="arena-header-content animate-fade-in">
+            <h1 class="arena-title">🎯 Cyber <span class="text-gradient">Guessing Arena</span></h1>
+            <p class="arena-subtitle">Crack the mainframe firewall. Decrypt the hidden core security key between 1 and 100.</p>
+        </div>
+    </header>
+
+    <!-- Interactive Live Status Dashboard -->
+    <section class="game-stats-dashboard animate-fade-in">
+        <div class="stat-cyber-box status-center-box">
+            <span class="stat-cyber-label">📡 Core System Logs</span>
+            <!-- CRITICAL HOOK: Kept exactly as required by your original JS -->
+            <span id="feedback-message" class="stat-cyber-value status-pulse">Guess a number between 1 and 100!</span>
+        </div>
+        <div class="stat-cyber-box">
+            <span class="stat-cyber-label">📊 Operational Metrics</span>
+            <!-- CRITICAL HOOK: Kept exactly as required by your original JS -->
+            <span id="attempts-display" class="stat-cyber-value counter-glow">Attempts: 0</span>
+        </div>
+    </section>
+
+    <!-- Centered Core Gameplay Focal Point Area -->
+    <section class="game-control-container animate-fade-in">
+        <div class="control-border-glow">
+            <div class="guessing-nexus-panel">
+                <div class="input-glow-wrapper">
+                    <!-- CRITICAL HOOK: Kept exactly as required by your original JS -->
+                    <input type="number" id="guess-input" min="1" max="100" class="cyber-gaming-input" placeholder="00" autocomplete="off">
+                    <span class="input-neon-bar"></span>
+                </div>
+                
+                <div class="action-buttons-group">
+                    <!-- CRITICAL HOOK: Kept exactly as required by your original JS -->
+                    <button id="guess-btn" class="btn-cyber-primary">
+                        <span class="btn-text">⚡ Submit Guess</span>
+                    </button>
+                    <!-- CRITICAL HOOK: Display managed dynamically by your original JS style properties -->
+                    <button id="restart-btn" class="btn-cyber-secondary">
+                        <span class="btn-text">🔄 Reboot Matrix</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Load Your Original Unaltered JavaScript File -->
+<script src="{% static 'js/number_guessing.js' %}"></script>
+{% endblock %}

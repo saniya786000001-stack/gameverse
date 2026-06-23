@@ -1,0 +1,90 @@
+<!-- templates/profile.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- External Gaming Profile Style Include -->
+<link rel="stylesheet" href="{% static 'css/profile_dashboard.css' %}">
+
+<main class="profile-wrapper">
+    <!-- 1. Profile Header Hero Section -->
+    <header class="profile-header-hero">
+        <div class="header-bg-glow"></div>
+        <div class="header-content-box">
+            <div class="avatar-placeholder">
+                <span>{{ request.user.username|slice:":1"|upper }}</span>
+            </div>
+            <div class="user-meta-info">
+                <h1 class="profile-username">{{ request.user.username }}</h1>
+                <div class="profile-badge-row">
+                    <span class="badge-rank-title">⭐ {{ rank }}</span>
+                    <span class="badge-score-summary">🏆 {{ profile.total_score }} PTS</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Core Statistics Grid Section -->
+    <section class="profile-stats-container">
+        <h2 class="section-title">Performance Overview</h2>
+        <div class="stats-cards-grid">
+            <div class="stat-dashboard-card">
+                <div class="card-icon">🏆</div>
+                <div class="card-metric-label">Total Score</div>
+                <div class="card-metric-value">{{ profile.total_score }}</div>
+            </div>
+            
+            <div class="stat-dashboard-card">
+                <div class="card-icon">🎮</div>
+                <div class="card-metric-label">Games Played</div>
+                <div class="card-metric-value">{{ profile.games_played }}</div>
+            </div>
+            
+            <div class="stat-dashboard-card">
+                <div class="card-icon">🥇</div>
+                <div class="card-metric-label">Highest Score</div>
+                <div class="card-metric-value">
+                    {% if highest_game %}
+                        {{ highest_game.score }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="stat-dashboard-card highlighted-rank-card">
+                <div class="card-icon">⭐</div>
+                <div class="card-metric-label">Current Tier</div>
+                <div class="card-metric-value tier-text">{{ rank }}</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Recent History Arena Activity Section -->
+    <section class="profile-history-container">
+        <h2 class="section-title">Recent Activity</h2>
+        
+        {% if recent_games %}
+            <div class="recent-games-grid">
+                {% for game in recent_games %}
+                <div class="recent-match-card">
+                    <div class="match-meta">
+                        <span class="match-marker"></span>
+                        <h3 class="match-game-name">{{ game.game_name }}</h3>
+                    </div>
+                    <div class="match-score-wrapper">
+                        <span class="score-pill">+{{ game.score }} PTS</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-history-fallback">
+                <div class="fallback-icon">⏳</div>
+                <p class="fallback-text">No operational match data found. Launch an arena from the games center to populate history logs.</p>
+                <a href="{% url 'games' %}" class="btn-dashboard-action">Launch Match</a>
+            </div>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

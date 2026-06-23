@@ -1,0 +1,206 @@
+/* ==========================================================================
+   PREMIUM FUTURISTIC GAMING LEADERBOARD STYLESHEET
+   ========================================================================== */
+
+:root {
+    --bg-dark-core: #0b0f19;
+    --bg-glass-card: rgba(19, 26, 42, 0.65);
+    --border-neon-glow: rgba(0, 240, 255, 0.15);
+    --neon-blue: #00f0ff;
+    --neon-purple: #a855f7;
+    --text-muted: #94a3b8;
+    --text-bright: #ffffff; /* सुनिश्चित किया कि टेक्स्ट सफ़ेद दिखे */
+}
+
+/* Wrapper Styles */
+.leaderboard-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 80px 20px;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-bright);
+    min-height: 80vh;
+}
+
+/* Header & Glow Ring Layout */
+.leaderboard-header {
+    position: relative;
+    text-align: center;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+    border-radius: 20px;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.header-glow-radial {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-25%, -50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, rgba(0, 240, 255, 0) 70%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.leaderboard-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
+    -webkit-background-clip: text; /* सफारी और पुराने ब्राउज़र्स के लिए */
+    background-clip: text;         /* स्टैंडर्ड प्रॉपर्टी (इसे डालने से एरर ठीक होगा) */
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+}
+
+
+.leaderboard-subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Table Architecture (Desktop View) */
+.leaderboard-desktop-view {
+    display: block;
+}
+
+.leaderboard-responsive-table {
+    background: var(--bg-glass-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-neon-glow);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.leaderboard-nexus-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.leaderboard-nexus-table th {
+    background: rgba(11, 15, 25, 0.8);
+    padding: 18px 24px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--neon-blue);
+    border-bottom: 2px solid rgba(0, 240, 255, 0.1);
+}
+
+.leaderboard-nexus-table td {
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+    font-size: 1rem;
+    color: #ffffff !important; /* छुपा हुआ टेक्स्ट साफ़ दिखेगा */
+}
+
+/* Row Highlights & Neon Podiums */
+.player-leaderboard-row {
+    transition: background 0.2s ease;
+}
+
+.player-leaderboard-row:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.rank-gold { background: linear-gradient(90deg, rgba(234, 179, 8, 0.07) 0%, transparent 100%); }
+.rank-silver { background: linear-gradient(90deg, rgba(148, 163, 184, 0.05) 0%, transparent 100%); }
+.rank-bronze { background: linear-gradient(90deg, rgba(180, 83, 9, 0.05) 0%, transparent 100%); }
+
+.podium-medal {
+    font-size: 1.4rem;
+    display: inline-block;
+    filter: drop-shadow(0 0 8px rgba(234, 179, 8, 0.4));
+}
+
+.standard-rank-number {
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.player-info-cell {
+    display: flex;
+    align-items: center;
+}
+
+.player-username-text {
+    font-weight: 600;
+    color: #ffffff !important;
+}
+
+.score-metric-highlight {
+    font-weight: 700;
+    color: var(--neon-purple);
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+}
+
+.pts-label {
+    font-size: 0.75rem;
+    margin-left: 4px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.games-count-text {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+/* New Gaming Badges Style */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-legend { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+.badge-master { background: rgba(168, 85, 247, 0.15); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.3); }
+.badge-elite { background: rgba(6, 182, 212, 0.15); color: #06b6d4; border: 1px solid rgba(6, 182, 212, 0.3); }
+.badge-challenger { background: rgba(234, 179, 8, 0.15); color: #eab308; border: 1px solid rgba(234, 179, 8, 0.3); }
+.badge-rookie { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+/* Mobile Responsive Handling */
+.leaderboard-mobile-view { display: none; }
+
+@media (max-width: 768px) {
+    .leaderboard-desktop-view { display: none; }
+    .leaderboard-mobile-view { display: flex; flex-direction: column; gap: 14px; }
+    .mobile-player-card { background: rgba(19, 26, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 16px; }
+    .card-gold { border-left: 4px solid #eab308; }
+    .card-silver { border-left: 4px solid #94a3b8; }
+    .card-bronze { border-left: 4px solid #b45309; }
+    .mobile-card-header { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 10px; margin-bottom: 10px; }
+    .mobile-rank-badge { font-weight: 800; }
+    .mobile-player-name { font-weight: 600; flex-grow: 1; color: #fff; }
+    .mobile-player-tier { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; background: rgba(255, 255, 255, 0.05); padding: 2px 8px; border-radius: 10px; color: var(--text-muted); }
+    .mobile-card-stats { display: flex; justify-content: space-between; }
+    .stat-group { display: flex; flex-direction: column; }
+    .stat-label { font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); }
+    .stat-val { font-size: 0.95rem; font-weight: 700; color: #fff; }
+    .highlight-purple { color: var(--neon-purple); }
+}

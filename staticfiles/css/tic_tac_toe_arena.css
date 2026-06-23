@@ -1,0 +1,264 @@
+/* static/css/tic_tac_toe_arena.css */
+
+/* Core Arena Interface Design Token Palettes */
+:root {
+    --bg-dark: #090d16;
+    --bg-panel: #131a26;
+    --bg-cell: rgba(30, 41, 59, 0.7);
+    --bg-cell-hover: rgba(51, 65, 85, 0.9);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    /* Neon Signature Glow Vectors */
+    --primary-glow: #3b82f6;
+    --accent-glow: #a855f7;
+    --primary-glow-rgba: rgba(59, 130, 246, 0.3);
+    --accent-glow-rgba: rgba(168, 85, 247, 0.3);
+    --border-subtle: rgba(255, 255, 255, 0.05);
+}
+
+/* Base Viewport Framing Constraints */
+.arena-viewport-wrapper {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: calc(100vh - 75px);
+    padding: 60px 20px 100px 20px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Deep Atmosphere Space Lightning */
+.arena-bg-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, rgba(168, 85, 247, 0.04) 50%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: blur(50px);
+    z-index: 1;
+}
+
+/* 1. Typography Game Header Layouts */
+.arena-game-header {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+}
+
+.arena-page-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin: 0 0 15px 0;
+    line-height: 1.1;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.arena-page-subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 2. Centralized Core Dashboard Shell Modules */
+.arena-dashboard-container {
+    position: relative;
+    z-index: 5;
+    max-width: 550px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Step Layout Selection Card Architecture */
+.arena-setup-panel {
+    width: 100%;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 40px;
+    box-sizing: border-box;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+.setup-segment {
+    animation: setupFadeGlow 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes setupFadeGlow {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.setup-heading {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 25px 0;
+}
+
+.setup-actions-row {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+/* Action Oriented Premium Submission Controls */
+.btn-arena-primary,
+.btn-arena-accent,
+.btn-arena-reset {
+    display: block;
+    width: 100%;
+    padding: 15px 30px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none !important;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    box-sizing: border-box;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+}
+
+.btn-arena-primary {
+    background-color: #3b82f6;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px var(--primary-glow-rgba);
+}
+
+.btn-arena-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+}
+
+.btn-arena-accent {
+    background-color: #a855f7;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px var(--accent-glow-rgba);
+}
+
+.btn-arena-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+}
+
+.symbol-btn {
+    font-size: 1.1rem;
+    padding: 18px 30px;
+}
+
+/* Real-time Dashboard Telemetry Output */
+.arena-telemetry-status {
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #60a5fa;
+    text-shadow: 0 0 12px rgba(96, 165, 250, 0.4);
+    margin: 0 0 30px 0;
+    text-align: center;
+    min-height: 24px;
+}
+
+/* 3. High-Fidelity Tactical 3x3 Grid Matrix System */
+.tactical-grid-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, 130px);
+    grid-template-rows: repeat(3, 130px);
+    gap: 12px;
+    background-color: rgba(9, 13, 22, 0.5);
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    margin-bottom: 35px;
+}
+
+/* Pure Modular Cell Interface Component Fields */
+.cell {
+    background-color: var(--bg-cell);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+    user-select: none;
+    outline: none;
+}
+
+.cell:hover {
+    background-color: var(--bg-cell-hover);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.cell:active {
+    transform: scale(0.96);
+}
+
+/* System Simulation Reset Buttons */
+.reset-action-wrapper {
+    width: 100%;
+}
+
+.btn-arena-reset {
+    background-color: #ef4444;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.btn-arena-reset:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.5);
+}
+
+/* Adaptive View Bounds Cross Device Optimization Scaling rules */
+@media (max-width: 600px) {
+    .arena-page-title {
+        font-size: 2.6rem;
+    }
+    .arena-page-subtitle {
+        font-size: 0.95rem;
+    }
+    .arena-setup-panel {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+    .tactical-grid-matrix {
+        grid-template-columns: repeat(3, 95px);
+        grid-template-rows: repeat(3, 95px);
+        gap: 10px;
+        padding: 10px;
+        border-radius: 16px;
+    }
+    .cell {
+        font-size: 2.4rem;
+        border-radius: 10px;
+    }
+}

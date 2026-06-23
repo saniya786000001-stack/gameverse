@@ -1,0 +1,67 @@
+<!-- templates/register.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- External Gaming Auth Style Include -->
+<link rel="stylesheet" href="{% static 'css/auth_screens.css' %}">
+
+<main class="auth-viewport-wrapper">
+    <div class="auth-radial-glow"></div>
+    
+    <div class="auth-card-nexus">
+        <!-- Unified Branding Text Alignment -->
+        <h2 class="auth-title">Join <span class="text-gradient">GameVerse</span></h2>
+        <p class="auth-subtitle">Create your unique combat persona to enter the arenas.</p>
+
+        <!-- Django Non-Alterable Registration Routing Core -->
+        <form method="POST" action="">
+            {% csrf_token %}
+            
+            <div class="django-form-fields-container">
+                <!-- Non-Field Validation Block with Premium Alert Matrix Styling -->
+                {% if form.non_field_errors %}
+                    <div class="auth-error-alert">
+                        {% for error in form.non_field_errors %}
+                            <p class="error-msg">⚠️ {{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Explicitly Filters and Render ONLY Username and Password Fields Minimal Array -->
+                {% for field in form %}
+                    <div class="auth-field-row">
+                        <label class="auth-input-label" for="{{ field.id_for_label }}">
+                            {% if "username" in field.name|lower %}
+                                Username
+                            {% elif "1" in field.name or "confirmation" in field.name|lower or "confirm" in field.name|lower %}
+                                Password
+                            {% else %}
+                                Confirm Password
+                            {% endif %}
+                        </label>
+                        
+                        <!-- Auto-Injected Native Widget Element -->
+                        {{ field }}
+
+                        <!-- Field-Specific Validation Feedback Alert Blocks -->
+                        {% if field.errors %}
+                            {% for error in field.errors %}
+                                <span class="field-error-text">⚠️ {{ error }}</span>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Submit trigger adhering to the primary blue-purple interactive themes -->
+            <button type="submit" class="btn-auth-submit">Create Account</button>
+        </form>
+
+        <div class="auth-footer-links">
+            <span class="auth-footer-text">Already registered? </span>
+            <a href="{% url 'login' %}" class="auth-redirect-link">Sign In</a>
+        </div>
+    </div>
+</main>
+{% endblock %}

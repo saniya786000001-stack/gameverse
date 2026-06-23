@@ -1,0 +1,475 @@
+/* static/css/auth_screens.css */
+
+/* Core Modern Gaming Theme System Config Sync */
+:root {
+    --bg-dark: #090d16;
+    --bg-card: rgba(19, 26, 38, 0.65); /* Glassmorphism translucent base */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    /* Neon Color Accents mapping with Arcade Nexus Palette */
+    --primary-glow: #3b82f6;
+    --accent-glow: #a855f7;
+    --input-focus: #4f46e5;
+    --border-subtle: rgba(255, 255, 255, 0.05);
+    --border-focus: rgba(168, 85, 247, 0.4);
+}
+
+/* Fullscreen Centering Containment Viewport Framework */
+.auth-viewport-wrapper {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: calc(100vh - 75px); /* Subtract navbar thickness safely */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Dynamic Radial Ambient Light Matrix Background */
+.auth-radial-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(59, 130, 246, 0.06) 50%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: blur(40px);
+    z-index: 1;
+}
+
+/* Premium High-End Glassmorphism Card Element */
+.auth-card-nexus {
+    position: relative;
+    z-index: 5;
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 
+                inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+}
+
+.auth-card-nexus:hover {
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+/* Typography Title Controls Matching Home Page Text Gradients */
+.auth-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    text-align: center;
+    margin: 0 0 10px 0;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+    margin: 0 0 35px 0;
+}
+
+/* Form Input Layout Framework (Gracefully captures raw Django widgets) */
+.django-form-fields-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.auth-field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.auth-input-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* Intercepts and globally updates native Django input elements elegantly */
+.auth-field-row input[type="text"],
+.auth-field-row input[type="password"],
+.auth-field-row input[type="email"] {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 1rem;
+    color: #ffffff;
+    background-color: rgba(9, 13, 22, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* Modern Reactive Focus States */
+.auth-field-row input:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    background-color: rgba(9, 13, 22, 0.8);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.25), 
+                inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.auth-field-row input:hover:not(:focus) {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Comprehensive Field & Form Error Modules */
+.auth-error-alert {
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+
+.error-msg {
+    color: #fca5a5;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.field-error-text {
+    color: #fca5a5;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* Premium Action-Oriented Gradient Submit Controls */
+.btn-auth-submit {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+}
+
+.btn-auth-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(168, 85, 247, 0.6);
+}
+
+.btn-auth-submit:active {
+    transform: translateY(0);
+}
+
+/* Card Redirection Footer Blocks */
+.auth-footer-links {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.95rem;
+}
+
+.auth-footer-text {
+    color: var(--text-muted);
+}
+
+.auth-redirect-link {
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.auth-redirect-link:hover {
+    color: #a855f7;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.3);
+}
+
+/* Tablet & Mobile Structural Adaptations */
+@media (max-width: 600px) {
+    .auth-viewport-wrapper {
+        padding: 20px 16px;
+    }
+    
+    .auth-card-nexus {
+        padding: 40px 25px;
+        border-radius: 20px;
+    }
+    
+    .auth-title {
+        font-size: 1.8rem;
+    }
+    
+    .auth-field-row input {
+        padding: 12px 16px;
+    }
+}
+
+/* static/css/auth_screens.css */
+
+/* Core Modern Gaming Theme System Config Sync */
+:root {
+    --bg-dark: #090d16;
+    --bg-card: rgba(19, 26, 38, 0.65); /* Glassmorphism translucent base */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    /* Neon Color Accents mapping with Arcade Nexus/GameVerse Palette */
+    --primary-glow: #3b82f6;
+    --accent-glow: #a855f7;
+    --border-subtle: rgba(255, 255, 255, 0.05);
+    --border-focus: rgba(168, 85, 247, 0.4);
+}
+
+/* Fullscreen Centering Containment Viewport Framework */
+.auth-viewport-wrapper {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: calc(100vh - 75px); /* Subtract navbar thickness safely */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Dynamic Radial Ambient Light Matrix Background */
+.auth-radial-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(59, 130, 246, 0.06) 50%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: blur(40px);
+    z-index: 1;
+}
+
+/* Premium High-End Glassmorphism Card Element */
+.auth-card-nexus {
+    position: relative;
+    z-index: 5;
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 
+                inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+}
+
+.auth-card-nexus:hover {
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+/* Typography Title Controls Matching Home Page Text Gradients */
+.auth-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    text-align: center;
+    margin: 0 0 10px 0;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+    margin: 0 0 35px 0;
+}
+
+/* Form Input Layout Framework (Gracefully captures raw Django widgets) */
+.django-form-fields-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.auth-field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.auth-input-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* Intercepts and globally updates native Django input elements elegantly */
+.auth-field-row input[type="text"],
+.auth-field-row input[type="password"],
+.auth-field-row input[type="email"] {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 1rem;
+    color: #ffffff;
+    background-color: rgba(9, 13, 22, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* Hide raw Django validation help texts to keep form minimal */
+.auth-field-row .helptext,
+.auth-field-row ul,
+.auth-field-row li {
+    display: none !important;
+}
+
+/* Modern Reactive Focus States */
+.auth-field-row input:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    background-color: rgba(9, 13, 22, 0.8);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.25), 
+                inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.auth-field-row input:hover:not(:focus) {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Comprehensive Field & Form Error Modules */
+.auth-error-alert {
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+
+.error-msg {
+    color: #fca5a5;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.field-error-text {
+    color: #fca5a5;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* Premium Action-Oriented Gradient Submit Controls */
+.btn-auth-submit {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+}
+
+.btn-auth-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(168, 85, 247, 0.6);
+}
+
+/* Card Redirection Footer Blocks */
+.auth-footer-links {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.95rem;
+}
+
+.auth-footer-text {
+    color: var(--text-muted);
+}
+
+.auth-redirect-link {
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.auth-redirect-link:hover {
+    color: #a855f7;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.3);
+}
+
+/* Tablet & Mobile Structural Adaptations */
+@media (max-width: 600px) {
+    .auth-viewport-wrapper {
+        padding: 20px 16px;
+    }
+    
+    .auth-card-nexus {
+        padding: 40px 25px;
+        border-radius: 20px;
+    }
+    
+    .auth-title {
+        font-size: 1.8rem;
+    }
+    
+    .auth-field-row input {
+        padding: 12px 16px;
+    }
+}

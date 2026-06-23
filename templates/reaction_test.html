@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Django CSRF Security Token for Safe Backend Score Saving -->
+{% csrf_token %}
+
+<!-- Premium Reaction Test Stylesheet Include -->
+<link rel="stylesheet" href="{% static 'css/reaction_test_arena.css' %}">
+
+<main class="reaction-arena-wrapper">
+    <!-- Premium Gaming Header -->
+    <header class="arena-grand-header">
+        <div class="header-laser-glow"></div>
+        <div class="header-matrix-content animate-fade-in">
+            <h1 class="arena-cyber-title">⚡ Neural <span class="neon-gradient-text">Reaction Core</span></h1>
+            <p class="arena-cyber-subtitle">Measure your reflex synchronization latency. Click the pad instantly when the matrix shifts to green.</p>
+        </div>
+    </header>
+
+    <!-- Modern Gaming Dashboard -->
+    <section class="game-stats-dashboard animate-fade-in">
+        <div class="stat-cyber-box">
+            <span class="stat-cyber-label">⏱️ Core Latency</span>
+            <span id="time-display" class="stat-cyber-value timer-glow">0 ms</span>
+        </div>
+        <div class="stat-cyber-box">
+            <span class="stat-cyber-label">🏅 Rank Status</span>
+            <span id="rating-display" class="stat-cyber-value rating-badge-glow">N/A</span>
+        </div>
+    </section>
+
+    <!-- IMMERSIVE INTERACTIVE TEST PAD (The Core Center of Attention) -->
+    <section class="game-grid-container animate-fade-in">
+        <div class="grid-border-glow">
+            <div id="reaction-box" class="reaction-trigger-pad state-waiting">
+                <div class="pad-status-content">
+                    <span id="pad-icon" class="pad-icon">🔴</span>
+                    <h2 id="pad-message" class="pad-headline-text">Tap "Reboot Core" Below</h2>
+                    <p id="pad-subtext" class="pad-sub-text">Prepare your reflex nodes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Control Center -->
+    <section class="arena-action-controls animate-fade-in">
+        <button id="start-btn" class="btn-cyber-primary">
+            <span class="btn-text">⚡ Reboot Core</span>
+        </button>
+    </section>
+</main>
+
+<!-- Load Connected Interactive JavaScript Engine -->
+<script src="{% static 'js/reaction_test.js' %}"></script>
+{% endblock %}

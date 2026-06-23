@@ -1,0 +1,71 @@
+<!-- templates/tic_tac_toe.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- External Gaming Arena Style Include -->
+<link rel="stylesheet" href="{% static 'css/tic_tac_toe_arena.css' %}">
+
+
+<main class="arena-viewport-wrapper">
+    <div class="arena-bg-glow"></div>
+    
+    <!-- 1. Game Header Section -->
+    <header class="arena-game-header">
+        <h1 class="arena-page-title">Tic Tac <span class="text-gradient">Toe</span></h1>
+        <p class="arena-page-subtitle">Formulate precise vectors on a high-integrity tactical matrix. Defeat a companion or conquer automated computing routines.</p>
+    </header>
+
+    <!-- 2. Game Arena Dashboard Container -->
+    <section class="arena-dashboard-container">
+        
+        <!-- STEP 1 & 2 Setup Panel Module Wrapper -->
+        <div id="setup" class="arena-setup-panel">
+            <!-- Mode Selection Module -->
+            <div id="mode-section" class="setup-segment">
+                <h2 class="setup-heading">Initialize Engagement</h2>
+                <div class="setup-actions-row">
+                    <button id="friend-mode" class="btn-arena-primary">Play With Friend</button>
+                    <button id="computer-mode" class="btn-arena-accent">Play With Computer</button>
+                </div>
+            </div>
+
+            <!-- Symbol Selection Module (Hidden Initially) -->
+            <div id="symbol-section" class="setup-segment" style="display: none;">
+                <h2 class="setup-heading">Allocate Signature Matrix</h2>
+                <div class="setup-actions-row">
+                    <button id="choose-x" class="btn-arena-primary symbol-btn">X Signature</button>
+                    <button id="choose-o" class="btn-arena-accent symbol-btn">O Signature</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Telemetry Feedback Section -->
+        <p id="status" class="arena-telemetry-status"></p>
+
+        <!-- STEP 3: Core Tactical 3x3 Grid Board (Hidden Initially) -->
+        <div id="board" class="tactical-grid-matrix" style="display: none;">
+            <button class="cell" data-index="0"></button>
+            <button class="cell" data-index="1"></button>
+            <button class="cell" data-index="2"></button>
+            <button class="cell" data-index="3"></button>
+            <button class="cell" data-index="4"></button>
+            <button class="cell" data-index="5"></button>
+            <button class="cell" data-index="6"></button>
+            <button class="cell" data-index="7"></button>
+            <button class="cell" data-index="8"></button>
+        </div>
+
+        <!-- System Reset Execution Controls Trigger Button (Hidden Initially) -->
+        <div class="reset-action-wrapper">
+            <button id="reset-btn" class="btn-arena-reset" style="display: none;">
+                🔄 Reset Simulation
+            </button>
+        </div>
+
+    </section>
+</main>
+
+{% csrf_token %}
+<script src="{% static 'js/tic_tac_toe.js' %}"></script>
+{% endblock %}

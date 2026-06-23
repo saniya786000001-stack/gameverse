@@ -1,0 +1,350 @@
+/* static/css/games_catalog.css */
+
+/* Core Dashboard Console Interface Variables Mapping */
+:root {
+    --bg-dark: #070a12;
+    --bg-panel: #0d1322;
+    --bg-item-hover: #151f33;
+    --bg-item-active: #1e2d4a;
+    --text-main: #f1f5f9;
+    --text-muted: #64748b;
+    --blue-glow: #3b82f6;
+    --purple-glow: #a855f7;
+    --border-line: rgba(255, 255, 255, 0.04);
+}
+
+/* Base Structural Layout Framework Wrapper */
+.console-viewport-wrapper {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: calc(100vh - 75px);
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Arcade Console CRT Scanline Shaders */
+.console-scanlines {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.console-ambient-glow {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle at 80% 10%, rgba(168, 85, 247, 0.08) 0%, transparent 70%);
+    top: -200px;
+    right: -200px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Steam/Xbox Application Shell Grid Layout */
+.console-dashboard-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: calc(100vh - 75px);
+    position: relative;
+    z-index: 5;
+}
+
+/* SIDEBAR: Library Control Panel Module */
+.console-sidebar-index {
+    background-color: var(--bg-panel);
+    border-right: 1px solid var(--border-line);
+    padding: 30px 15px;
+    box-sizing: border-box;
+}
+
+.sidebar-header-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 12px;
+    margin-bottom: 25px;
+}
+
+.active-pulse {
+    width: 6px;
+    height: 6px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+}
+
+.sidebar-heading {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+}
+
+.sidebar-quick-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    user-select: none;
+}
+
+.sidebar-item:hover {
+    background-color: var(--bg-item-hover);
+}
+
+.sidebar-item.active-target {
+    background-color: var(--bg-item-active);
+    border-left: 3px solid var(--purple-glow);
+    border-radius: 4px 8px 8px 4px;
+    padding-left: 13px;
+}
+
+.sidebar-icon {
+    font-size: 1.1rem;
+}
+
+.sidebar-game-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.sidebar-item.active-target .sidebar-game-title {
+    color: #ffffff;
+}
+
+/* MAIN ARENA: Epic Hub Window Display Wrapper */
+.console-main-arena {
+    padding: 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.arena-game-deck {
+    display: none;
+    width: 100%;
+}
+
+.arena-game-deck.deck-active {
+    display: block;
+    animation: fadeDeckGlow 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeDeckGlow {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Immersive Hero Header Showcase Modules */
+.arena-hero-banner {
+    border-radius: 20px;
+    border: 1px solid var(--border-line);
+    padding: 60px;
+    background-size: cover;
+    background-position: center right;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+}
+
+.banner-content-pack {
+    max-width: 550px;
+}
+
+.game-hub-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.badge-blue { background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+.badge-purple { background-color: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+.badge-green { background-color: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-yellow { background-color: rgba(234, 179, 8, 0.15); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.3); }
+
+.hub-game-name {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0 0 15px 0;
+    letter-spacing: -0.5px;
+    line-height: 1;
+}
+
+.hub-game-summary {
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 35px 0;
+}
+
+.hub-action-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Premium Primary Console Executing Action Vectors */
+.btn-console-launch {
+    display: inline-block;
+    padding: 14px 38px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none !important;
+    border-radius: 8px;
+    background-color: #3b82f6;
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-console-launch:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(59, 130, 246, 0.7);
+}
+
+.btn-purple { background-color: #a855f7; box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4); }
+.btn-purple:hover { box-shadow: 0 6px 22px rgba(168, 85, 247, 0.7); }
+
+.btn-green { background-color: #10b981; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+.btn-green:hover { box-shadow: 0 6px 22px rgba(16, 185, 129, 0.7); }
+
+.btn-yellow { background-color: #eab308; color: #000000 !important; box-shadow: 0 4px 15px rgba(234, 179, 8, 0.3); }
+.btn-yellow:hover { box-shadow: 0 6px 22px rgba(234, 179, 8, 0.6); }
+
+.console-stat-pill {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background-color: rgba(255, 255, 255, 0.03);
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border-line);
+}
+
+/* ARCADE SYSTEM TRAYS TILE DISPLAY (Quick Select Deck Footer) */
+.console-grid-tray {
+    margin-top: auto;
+}
+
+.tray-heading {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin: 0 0 20px 0;
+}
+
+.tray-tiles-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.tray-tile {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-line);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tray-tile:hover {
+    transform: translateY(-3px);
+    background-color: var(--bg-item-hover);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.tile-icon-box {
+    font-size: 1.8rem;
+    line-height: 1;
+    background-color: rgba(255, 255, 255, 0.02);
+    padding: 10px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.tile-meta h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+}
+
+.tile-meta p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Comprehensive Structural Responsiveness Breakpoint Rule Engines */
+@media (max-width: 1024px) {
+    .console-dashboard-layout {
+        grid-template-columns: 1fr; /* Drops desktop library sidebar entirely under tablet viewports */
+    }
+    .console-sidebar-index {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .console-main-arena {
+        padding: 20px;
+        gap: 30px;
+    }
+    .arena-hero-banner {
+        padding: 40px 30px;
+        min-height: auto;
+    }
+    .hub-game-name {
+        font-size: 2.2rem;
+    }
+    .hub-game-summary {
+        font-size: 0.95rem;
+    }
+    .hub-action-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .btn-console-launch {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
